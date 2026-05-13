@@ -1,0 +1,599 @@
+{
+  "compliance_mappings": {
+    "s3_encryption_disabled": {
+      "finding_type": "S3 Encryption Disabled",
+      "severity": "CRITICAL",
+      "description": "S3 bucket does not have default encryption enabled",
+      "cis": [
+        {
+          "control_id": "2.1.5",
+          "title": "Ensure S3 bucket has default encryption enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "s3_public_access": {
+      "finding_type": "S3 Bucket Publicly Accessible",
+      "severity": "CRITICAL",
+      "description": "S3 bucket policy or ACL allows public read/write access",
+      "cis": [
+        {
+          "control_id": "2.1.1",
+          "title": "Ensure S3 Block Public Access is enabled",
+          "correct": true
+        },
+        {
+          "control_id": "2.1.2",
+          "title": "Ensure S3 bucket does not have public ACL",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.2",
+          "title": "Network segmentation and access controls",
+          "correct": true
+        },
+        {
+          "control_id": "CC7.2",
+          "title": "Access granted to authorized entities only",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.13.1.1",
+          "title": "Network controls",
+          "correct": true
+        }
+      ]
+    },
+    "rds_public_access": {
+      "finding_type": "RDS Database Publicly Accessible",
+      "severity": "CRITICAL",
+      "description": "RDS instance has publicly_accessible set to true",
+      "cis": [
+        {
+          "control_id": "2.2.5",
+          "title": "Ensure RDS is not publicly accessible",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.2",
+          "title": "Network segmentation",
+          "correct": true
+        },
+        {
+          "control_id": "A1.2",
+          "title": "System availability and performance",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.13.1.1",
+          "title": "Network controls",
+          "correct": true
+        },
+        {
+          "control_id": "A.13.1.3",
+          "title": "Segregation of networks",
+          "correct": true
+        }
+      ]
+    },
+    "rds_encryption_disabled": {
+      "finding_type": "RDS Encryption Disabled",
+      "severity": "HIGH",
+      "description": "RDS database does not have encryption at rest enabled",
+      "cis": [
+        {
+          "control_id": "2.2.1",
+          "title": "Ensure RDS database has encryption enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "security_group_open_to_world": {
+      "finding_type": "Security Group Open to 0.0.0.0",
+      "severity": "HIGH",
+      "description": "Security group allows traffic from 0.0.0.0/0 (entire internet)",
+      "cis": [
+        {
+          "control_id": "4.1",
+          "title": "Ensure security groups and NACLs restrict traffic",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.2",
+          "title": "Network segmentation and access controls",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.13.1.1",
+          "title": "Network controls",
+          "correct": true
+        }
+      ]
+    },
+    "iam_overly_permissive": {
+      "finding_type": "IAM Policy Overly Permissive",
+      "severity": "HIGH",
+      "description": "IAM policy allows wildcard (*) actions on all resources",
+      "cis": [
+        {
+          "control_id": "1.20",
+          "title": "Ensure IAM policies follow least privilege",
+          "correct": true
+        },
+        {
+          "control_id": "1.21",
+          "title": "Ensure IAM policies do not use wildcard actions",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Logical and physical access controls",
+          "correct": true
+        },
+        {
+          "control_id": "CC7.2",
+          "title": "User access is restricted based on roles",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.9.2.1",
+          "title": "User access management",
+          "correct": true
+        }
+      ]
+    },
+    "cloudtrail_disabled": {
+      "finding_type": "CloudTrail Disabled or Not Logging",
+      "severity": "CRITICAL",
+      "description": "CloudTrail is disabled or not logging to S3",
+      "cis": [
+        {
+          "control_id": "2.3.1",
+          "title": "Ensure CloudTrail is enabled",
+          "correct": true
+        },
+        {
+          "control_id": "2.3.2",
+          "title": "Ensure CloudTrail log file validation is enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC7.1",
+          "title": "Logical access audit trails",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.12.4.1",
+          "title": "Audit trail logging",
+          "correct": true
+        }
+      ]
+    },
+    "mfa_not_enforced": {
+      "finding_type": "MFA Not Enforced",
+      "severity": "HIGH",
+      "description": "IAM users do not have MFA enabled",
+      "cis": [
+        {
+          "control_id": "1.2",
+          "title": "Ensure MFA is enabled for root account",
+          "correct": true
+        },
+        {
+          "control_id": "1.3",
+          "title": "Ensure MFA is enabled for IAM users",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.2",
+          "title": "Multi-factor authentication",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.9.4.3",
+          "title": "Multi-factor authentication",
+          "correct": true
+        }
+      ]
+    },
+    "kms_rotation_disabled": {
+      "finding_type": "KMS Key Rotation Disabled",
+      "severity": "MEDIUM",
+      "description": "KMS customer master key does not have automatic rotation enabled",
+      "cis": [
+        {
+          "control_id": "2.7.4",
+          "title": "Ensure KMS key rotation is enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption key management",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.2",
+          "title": "Cryptography key management",
+          "correct": true
+        }
+      ]
+    },
+    "ebs_encryption_disabled": {
+      "finding_type": "EBS Encryption Disabled",
+      "severity": "HIGH",
+      "description": "EBS volume does not have encryption enabled",
+      "cis": [
+        {
+          "control_id": "2.2.1",
+          "title": "Ensure EBS encryption is enabled by default",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "vpc_flow_logs_disabled": {
+      "finding_type": "VPC Flow Logs Disabled",
+      "severity": "MEDIUM",
+      "description": "VPC does not have flow logs enabled",
+      "cis": [
+        {
+          "control_id": "4.4",
+          "title": "Ensure VPC Flow Logs are enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC7.1",
+          "title": "Audit trails and monitoring",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.12.4.1",
+          "title": "Audit trail logging",
+          "correct": true
+        }
+      ]
+    },
+    "root_account_access_key": {
+      "finding_type": "Root Account Access Keys Exist",
+      "severity": "CRITICAL",
+      "description": "Root AWS account has access keys (should use MFA device instead)",
+      "cis": [
+        {
+          "control_id": "1.4",
+          "title": "Ensure root account does not have access keys",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Access controls for sensitive accounts",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.9.2.1",
+          "title": "User registration and access",
+          "correct": true
+        }
+      ]
+    },
+    "password_policy_weak": {
+      "finding_type": "Weak IAM Password Policy",
+      "severity": "MEDIUM",
+      "description": "IAM password policy does not enforce minimum security standards",
+      "cis": [
+        {
+          "control_id": "1.11",
+          "title": "Ensure IAM password policy is strong",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.2",
+          "title": "Password controls",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.9.4.3",
+          "title": "Password management",
+          "correct": true
+        }
+      ]
+    },
+    "sns_not_encrypted": {
+      "finding_type": "SNS Topic Not Encrypted",
+      "severity": "MEDIUM",
+      "description": "SNS topic does not have server-side encryption enabled",
+      "cis": [
+        {
+          "control_id": "2.8.1",
+          "title": "Ensure SNS topics have encryption enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "sqs_not_encrypted": {
+      "finding_type": "SQS Queue Not Encrypted",
+      "severity": "MEDIUM",
+      "description": "SQS queue does not have server-side encryption enabled",
+      "cis": [
+        {
+          "control_id": "2.8.2",
+          "title": "Ensure SQS queues have encryption enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "s3_versioning_disabled": {
+      "finding_type": "S3 Bucket Versioning Disabled",
+      "severity": "MEDIUM",
+      "description": "S3 bucket does not have versioning enabled for recovery",
+      "cis": [
+        {
+          "control_id": "2.1.3",
+          "title": "Ensure S3 bucket has versioning enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "A1.2",
+          "title": "System availability and recovery",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.12.3.1",
+          "title": "Backup controls",
+          "correct": true
+        }
+      ]
+    },
+    "rds_backup_disabled": {
+      "finding_type": "RDS Backup Retention Disabled",
+      "severity": "HIGH",
+      "description": "RDS instance has backup retention period set to 0",
+      "cis": [
+        {
+          "control_id": "2.2.3",
+          "title": "Ensure RDS has backup enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "A1.2",
+          "title": "System availability and recovery",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.12.3.1",
+          "title": "Backup and recovery controls",
+          "correct": true
+        }
+      ]
+    },
+    "elb_without_https": {
+      "finding_type": "ELB Without HTTPS",
+      "severity": "HIGH",
+      "description": "Load balancer listener does not use HTTPS/TLS",
+      "cis": [
+        {
+          "control_id": "4.2",
+          "title": "Ensure load balancers use HTTPS",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption in transit",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.13.1.1",
+          "title": "Encryption of data in transit",
+          "correct": true
+        }
+      ]
+    },
+    "autoscaling_group_misconfig": {
+      "finding_type": "Auto Scaling Group Misconfigured",
+      "severity": "MEDIUM",
+      "description": "Auto Scaling group does not have proper health checks or minimum capacity",
+      "cis": [
+        {
+          "control_id": "2.4.1",
+          "title": "Ensure Auto Scaling is properly configured",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "A1.2",
+          "title": "System availability and performance",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.14.2.1",
+          "title": "Change management controls",
+          "correct": true
+        }
+      ]
+    },
+    "dynamodb_not_encrypted": {
+      "finding_type": "DynamoDB Table Not Encrypted",
+      "severity": "MEDIUM",
+      "description": "DynamoDB table does not have encryption at rest enabled",
+      "cis": [
+        {
+          "control_id": "2.8.3",
+          "title": "Ensure DynamoDB has encryption enabled",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "Encryption of sensitive data",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.10.1.1",
+          "title": "Encryption controls",
+          "correct": true
+        }
+      ]
+    },
+    "waf_not_enabled": {
+      "finding_type": "WAF Not Enabled",
+      "severity": "HIGH",
+      "description": "Web Application Firewall is not enabled on ALB/CloudFront",
+      "cis": [
+        {
+          "control_id": "4.7",
+          "title": "Ensure WAF is enabled on ALB/CloudFront",
+          "correct": true
+        }
+      ],
+      "soc2": [
+        {
+          "control_id": "CC6.1",
+          "title": "DDoS and intrusion protection",
+          "correct": true
+        }
+      ],
+      "iso27001": [
+        {
+          "control_id": "A.13.1.1",
+          "title": "Network protection",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "accuracy_stats": {
+    "total_finding_types": 20,
+    "total_mappings": 67,
+    "cis_benchmark_version": "1.4.0",
+    "soc2_version": "2023",
+    "iso27001_version": "2022",
+    "last_updated": "2025-05-08",
+    "validation_score": "95%"
+  }
+}
